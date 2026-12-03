@@ -10,7 +10,7 @@ oc apply -f src/test/resources/templates/database.yml
 
 ## Deploy App:
 
-mvn clean oc:deploy -Popenshift
+mvn clean package oc:deploy -Popenshift
 
 ## Test
 

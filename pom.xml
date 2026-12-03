@@ -30,13 +30,24 @@
   <description>Vertx - CRUD</description>
 
   <properties>
-    <vertx.version>4.5.26</vertx.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
+
+
+    <jkube.build.switchToDeployment>true</jkube.build.switchToDeployment>
+    <jkube.java.version>21</jkube.java.version>
+    <!--<jkube.generator.from>registry.access.redhat.com/ubi8/openjdk-11</jkube.generator.from> -->
+    <!--<jkube.generator.from>registry.access.redhat.com/ubi9/openjdk-21</jkube.generator.from>-->
+
+    <log4j.version>2.26.1</log4j.version>
+
+    
+    <vertx.version>4.5.36</vertx.version>
     <vertx-maven-plugin.version>1.0.24</vertx-maven-plugin.version>
     <vertx.verticle>io.openshift.booster.CrudApplication</vertx.verticle>
-    <java.version>11</java.version>
-    <slf4j.version>1.7.29</slf4j.version>
-    <jkube.build.switchToDeployment>true</jkube.build.switchToDeployment>
-    <!--<jkube.generator.from>registry.access.redhat.com/ubi8/openjdk-11</jkube.generator.from> -->
   </properties>
 
   <dependencyManagement>
@@ -55,13 +66,13 @@
     <dependency>
       <groupId>io.vertx</groupId>
       <artifactId>vertx-core</artifactId>
-      <version>4.5.26.redhat-00001</version>
+      <version>${vertx.version}</version>
     </dependency>
 
     <dependency>
       <groupId>io.vertx</groupId>
       <artifactId>vertx-web</artifactId>
-      <version>4.5.26.redhat-00001</version>
+      <version>${vertx.version}</version>
     </dependency>
 
     <dependency>
@@ -82,17 +93,17 @@
 
     <!-- Logging -->
     <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-log4j12</artifactId>
-      <version>${slf4j.version}</version>
-    </dependency> 
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
 
     <!-- Testing -->
-<!--    <dependency>
-      <groupId>io.vertx</groupId>
-      <artifactId>vertx-unit</artifactId>
-      <scope>test</scope>
-    </dependency> -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
@@ -117,7 +128,18 @@
       <version>1.7.0</version>
       <scope>test</scope>
     </dependency>
+        <dependency>
+      <groupId>com.mchange</groupId>
+      <artifactId>c3p0</artifactId>
+      <version>0.14.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.mchange</groupId>
+      <artifactId>mchange-commons-java</artifactId>
+      <version>0.7.1</version>
+    </dependency>
   </dependencies>
+
   <build>
     <plugins>
       <plugin>
@@ -150,7 +172,7 @@
           <plugin>
             <groupId>org.eclipse.jkube</groupId>
             <artifactId>openshift-maven-plugin</artifactId>
-            <version>1.9.1.redhat-00004</version>
+            <version>1.20.0</version>
             <executions>
               <execution>
                 <goals>
